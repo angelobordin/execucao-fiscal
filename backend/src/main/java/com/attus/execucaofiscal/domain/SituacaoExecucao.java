@@ -18,9 +18,8 @@ public enum SituacaoExecucao {
             case AJUIZADA -> EnumSet.of(EM_COBRANCA, SUSPENSA, EXTINTA);
             case EM_COBRANCA -> EnumSet.of(QUITADA, SUSPENSA, EXTINTA);
             case SUSPENSA -> EnumSet.of(EM_COBRANCA);
-            // divida quitada pode ser reaberta voltando pra inscrita
-            case QUITADA -> EnumSet.of(INSCRITA);
-            case CANCELADA, EXTINTA -> EnumSet.noneOf(SituacaoExecucao.class);
+            // quitada, cancelada e extinta sao situacoes terminais
+            case QUITADA, CANCELADA, EXTINTA -> EnumSet.noneOf(SituacaoExecucao.class);
         };
     }
 
