@@ -1,0 +1,16 @@
+# build
+target/
+dist/
+
+# node / angular
+node_modules/
+.angular/
+
+# logs
+*.log
+
+# sistema operacional / editor
+.DS_Store
+.idea/
+*.iml
+.vscode/

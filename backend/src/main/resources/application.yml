@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: execucao-fiscal
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/execucao_fiscal}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:postgres}
+  jpa:
+    hibernate:
+      # schema e versionado pelo flyway; jpa so valida
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: America/Sao_Paulo
+  flyway:
+    enabled: true
+
+server:
+  port: 8080
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+
+# origens liberadas no cors (front local)
+app:
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:4200}
+
+logging:
+  level:
+    com.attus.execucaofiscal: INFO
