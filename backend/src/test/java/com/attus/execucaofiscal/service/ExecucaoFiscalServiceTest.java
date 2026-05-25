@@ -38,7 +38,7 @@ class ExecucaoFiscalServiceTest {
     @Test
     void criarDeveSalvarComSituacaoInscrita() {
         when(repository.existsByNumeroCda("CDA-1")).thenReturn(false);
-        when(repository.save(any())).thenAnswer(inv -> {
+        when(repository.saveAndFlush(any())).thenAnswer(inv -> {
             ExecucaoFiscal e = inv.getArgument(0);
             e.setId(10L);
             return e;
@@ -58,7 +58,7 @@ class ExecucaoFiscalServiceTest {
 
         assertThatThrownBy(() -> service.criar(requestValido("CDA-1")))
                 .isInstanceOf(NumeroCdaDuplicadoException.class);
-        verify(repository, never()).save(any());
+        verify(repository, never()).saveAndFlush(any());
     }
 
     @Test

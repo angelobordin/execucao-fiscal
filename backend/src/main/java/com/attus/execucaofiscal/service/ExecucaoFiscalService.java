@@ -13,6 +13,7 @@ import com.attus.execucaofiscal.web.dto.ExecucaoFiscalRequest;
 import com.attus.execucaofiscal.web.dto.ExecucaoFiscalResponse;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
@@ -37,10 +38,17 @@ public class ExecucaoFiscalService {
         }
         ExecucaoFiscal entidade = ExecucaoFiscalMapper.novaEntidade(req);
         entidade.setSituacao(SituacaoExecucao.INSCRITA);
-        ExecucaoFiscal salvo = repository.save(entidade);
-        log.info("execucao fiscal criada id={} cda={} situacao={}",
-                salvo.getId(), salvo.getNumeroCda(), salvo.getSituacao());
-        return ExecucaoFiscalMapper.toResponse(salvo);
+        try {
+            // saveAndFlush pra a violacao de unicidade estourar aqui dentro, e nao so no commit
+            ExecucaoFiscal salvo = repository.saveAndFlush(entidade);
+            log.info("execucao fiscal criada id={} cda={} situacao={}",
+                    salvo.getId(), salvo.getNumeroCda(), salvo.getSituacao());
+            return ExecucaoFiscalMapper.toResponse(salvo);
+        } catch (DataIntegrityViolationException e) {
+            // duas requisicoes passaram pelo existsBy e tentaram gravar a mesma CDA
+            log.warn("conflito de cda concorrente cda={}", req.numeroCda());
+            throw new NumeroCdaDuplicadoException(req.numeroCda());
+        }
     }
 
     @Transactional(readOnly = true)
