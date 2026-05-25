@@ -1,0 +1,83 @@
+<div class="cabecalho">
+  <h2>{{ editando ? 'Editar execução fiscal' : 'Nova inscrição em dívida ativa' }}</h2>
+  <a class="btn btn-secundario" routerLink="/">Voltar</a>
+</div>
+
+@if (erroGeral()) {
+  <div class="aviso">{{ erroGeral() }}</div>
+}
+
+<form class="card" [formGroup]="form" (ngSubmit)="salvar()">
+  <div class="grade">
+    <div class="campo">
+      <label>Número da CDA *</label>
+      <input formControlName="numeroCda" />
+      @if (erroDoCampo('numeroCda')) {
+        <span class="erro-msg">{{ erroDoCampo('numeroCda') }}</span>
+      }
+    </div>
+
+    <div class="campo">
+      <label>Número do processo (CNJ)</label>
+      <input formControlName="numeroProcesso" placeholder="0000000-00.0000.0.00.0000" />
+      @if (erroDoCampo('numeroProcesso')) {
+        <span class="erro-msg">{{ erroDoCampo('numeroProcesso') }}</span>
+      }
+    </div>
+
+    <div class="campo campo-largo">
+      <label>Contribuinte *</label>
+      <input formControlName="contribuinte" />
+      @if (erroDoCampo('contribuinte')) {
+        <span class="erro-msg">{{ erroDoCampo('contribuinte') }}</span>
+      }
+    </div>
+
+    <div class="campo">
+      <label>Documento (CPF/CNPJ) *</label>
+      <input formControlName="documento" />
+      @if (erroDoCampo('documento')) {
+        <span class="erro-msg">{{ erroDoCampo('documento') }}</span>
+      }
+    </div>
+
+    <div class="campo">
+      <label>Tipo de tributo *</label>
+      <select formControlName="tipoTributo">
+        @for (t of tiposTributo; track t) {
+          <option [value]="t">{{ t }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="campo">
+      <label>Valor original (R$) *</label>
+      <input type="number" step="0.01" formControlName="valorOriginal" />
+      @if (erroDoCampo('valorOriginal')) {
+        <span class="erro-msg">{{ erroDoCampo('valorOriginal') }}</span>
+      }
+    </div>
+
+    <div class="campo">
+      <label>Data de inscrição *</label>
+      <input type="date" formControlName="dataInscricao" />
+      @if (erroDoCampo('dataInscricao')) {
+        <span class="erro-msg">{{ erroDoCampo('dataInscricao') }}</span>
+      }
+    </div>
+
+    <div class="campo campo-largo">
+      <label>Observações</label>
+      <textarea rows="3" formControlName="observacoes"></textarea>
+      @if (erroDoCampo('observacoes')) {
+        <span class="erro-msg">{{ erroDoCampo('observacoes') }}</span>
+      }
+    </div>
+  </div>
+
+  <div class="rodape">
+    <button class="btn" type="submit" [disabled]="salvando()">
+      {{ salvando() ? 'Salvando...' : 'Salvar' }}
+    </button>
+  </div>
+</form>

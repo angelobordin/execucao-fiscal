@@ -1,0 +1,101 @@
+<div class="cabecalho">
+  <h2>Inscrições em dívida ativa</h2>
+  <a class="btn" routerLink="/nova">Nova inscrição</a>
+</div>
+
+<div class="card filtros">
+  <div class="campo">
+    <label>Situação</label>
+    <select [(ngModel)]="filtroSituacao">
+      <option value="">Todas</option>
+      @for (s of situacoes; track s) {
+        <option [value]="s">{{ s }}</option>
+      }
+    </select>
+  </div>
+
+  <div class="campo">
+    <label>Tributo</label>
+    <select [(ngModel)]="filtroTipo">
+      <option value="">Todos</option>
+      @for (t of tiposTributo; track t) {
+        <option [value]="t">{{ t }}</option>
+      }
+    </select>
+  </div>
+
+  <div class="campo">
+    <label>Documento (CPF/CNPJ)</label>
+    <input [(ngModel)]="filtroDocumento" placeholder="só números" />
+  </div>
+
+  <div class="acoes-filtro">
+    <button class="btn" (click)="aplicarFiltros()">Filtrar</button>
+    <button class="btn btn-secundario" (click)="limparFiltros()">Limpar</button>
+  </div>
+</div>
+
+@if (erro()) {
+  <div class="aviso">{{ erro() }}</div>
+}
+
+<div class="card">
+  @if (carregando()) {
+    <p>Carregando...</p>
+  } @else if (itens().length === 0) {
+    <p class="vazio">Nenhuma execução fiscal encontrada.</p>
+  } @else {
+    <table>
+      <thead>
+        <tr>
+          <th>CDA</th>
+          <th>Contribuinte</th>
+          <th>Documento</th>
+          <th>Tributo</th>
+          <th class="num">Valor</th>
+          <th>Inscrição</th>
+          <th>Situação</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of itens(); track item.id) {
+          <tr>
+            <td>{{ item.numeroCda }}</td>
+            <td>{{ item.contribuinte }}</td>
+            <td>{{ formatarDocumento(item.documento) }}</td>
+            <td>{{ item.tipoTributo }}</td>
+            <td class="num">{{ item.valorOriginal | currency: 'BRL' }}</td>
+            <td>{{ item.dataInscricao | date: 'dd/MM/yyyy' }}</td>
+            <td><span class="tag tag-{{ item.situacao }}">{{ item.situacao }}</span></td>
+            <td class="acoes">
+              <a routerLink="/{{ item.id }}/editar">Editar</a>
+              @if (transicoes[item.situacao].length > 0) {
+                <select (change)="mudarSituacao(item, $any($event.target).value); $any($event.target).value = ''">
+                  <option value="">Alterar para...</option>
+                  @for (prox of transicoes[item.situacao]; track prox) {
+                    <option [value]="prox">{{ prox }}</option>
+                  }
+                </select>
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    <div class="paginacao">
+      <span>{{ totalElementos }} registro(s) — página {{ pagina + 1 }} de {{ totalPaginas }}</span>
+      <div>
+        <button class="btn btn-secundario" (click)="paginaAnterior()" [disabled]="pagina === 0">Anterior</button>
+        <button
+          class="btn btn-secundario"
+          (click)="proximaPagina()"
+          [disabled]="pagina >= totalPaginas - 1"
+        >
+          Próxima
+        </button>
+      </div>
+    </div>
+  }
+</div>

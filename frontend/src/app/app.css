@@ -1,0 +1,27 @@
+.topo {
+  background: #0f2e4c;
+  color: #fff;
+  padding: 16px 0;
+}
+
+.topo-conteudo {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.topo h1 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.subtitulo {
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+.conteudo {
+  max-width: 1080px;
+  margin: 24px auto;
+  padding: 0 20px;
+}

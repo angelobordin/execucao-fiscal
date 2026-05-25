@@ -1,0 +1,132 @@
+.cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.cabecalho h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.filtros {
+  display: flex;
+  gap: 16px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.campo label {
+  font-size: 12px;
+  color: #5b6675;
+}
+
+.campo select,
+.campo input {
+  padding: 7px 8px;
+  border: 1px solid #cdd5df;
+  border-radius: 4px;
+  font-size: 14px;
+  min-width: 160px;
+}
+
+.acoes-filtro {
+  display: flex;
+  gap: 8px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px solid #eceff3;
+}
+
+th {
+  font-size: 12px;
+  text-transform: uppercase;
+  color: #5b6675;
+}
+
+.num {
+  text-align: right;
+}
+
+.acoes {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.acoes select {
+  padding: 4px;
+  border: 1px solid #cdd5df;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.vazio {
+  color: #5b6675;
+}
+
+.paginacao {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+  font-size: 13px;
+  color: #5b6675;
+}
+
+.paginacao button {
+  margin-left: 8px;
+}
+
+.tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  background: #e3e8ef;
+  color: #1f2a37;
+}
+
+.tag-INSCRITA {
+  background: #e7f0fb;
+  color: #1565c0;
+}
+.tag-AJUIZADA {
+  background: #efe7fb;
+  color: #6a1bb0;
+}
+.tag-EM_COBRANCA {
+  background: #fff3e0;
+  color: #b45309;
+}
+.tag-SUSPENSA {
+  background: #f3f4f6;
+  color: #4b5563;
+}
+.tag-QUITADA {
+  background: #e6f4ea;
+  color: #1b5e20;
+}
+.tag-CANCELADA,
+.tag-EXTINTA {
+  background: #fdecea;
+  color: #b71c1c;
+}
