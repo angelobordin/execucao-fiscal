@@ -3,6 +3,7 @@ package com.attus.execucaofiscal.web;
 import com.attus.execucaofiscal.domain.SituacaoExecucao;
 import com.attus.execucaofiscal.domain.TipoTributo;
 import com.attus.execucaofiscal.service.ExecucaoFiscalService;
+import com.attus.execucaofiscal.web.dto.AlterarSituacaoRequest;
 import com.attus.execucaofiscal.web.dto.ExecucaoFiscalRequest;
 import com.attus.execucaofiscal.web.dto.ExecucaoFiscalResponse;
 import jakarta.validation.Valid;
@@ -12,6 +13,7 @@ import org.springframework.data.web.PageableDefault;
 import org.springframework.data.web.PagedModel;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -60,5 +62,11 @@ public class ExecucaoFiscalController {
     public ExecucaoFiscalResponse editar(@PathVariable Long id,
                                          @Valid @RequestBody ExecucaoFiscalRequest req) {
         return service.editar(id, req);
+    }
+
+    @PatchMapping("/{id}/situacao")
+    public ExecucaoFiscalResponse alterarSituacao(@PathVariable Long id,
+                                                  @Valid @RequestBody AlterarSituacaoRequest req) {
+        return service.alterarSituacao(id, req.novaSituacao());
     }
 }

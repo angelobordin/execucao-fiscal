@@ -5,6 +5,7 @@ import com.attus.execucaofiscal.domain.SituacaoExecucao;
 import com.attus.execucaofiscal.domain.TipoTributo;
 import com.attus.execucaofiscal.exception.NumeroCdaDuplicadoException;
 import com.attus.execucaofiscal.exception.RecursoNaoEncontradoException;
+import com.attus.execucaofiscal.exception.TransicaoInvalidaException;
 import com.attus.execucaofiscal.repository.ExecucaoFiscalRepository;
 import com.attus.execucaofiscal.repository.ExecucaoFiscalSpecs;
 import com.attus.execucaofiscal.validation.DocumentoUtils;
@@ -68,6 +69,20 @@ public class ExecucaoFiscalService {
         ExecucaoFiscalMapper.copiarCampos(entidade, req);
         ExecucaoFiscal salvo = repository.save(entidade);
         log.info("execucao fiscal editada id={} cda={}", salvo.getId(), salvo.getNumeroCda());
+        return ExecucaoFiscalMapper.toResponse(salvo);
+    }
+
+    @Transactional
+    public ExecucaoFiscalResponse alterarSituacao(Long id, SituacaoExecucao novaSituacao) {
+        ExecucaoFiscal entidade = buscarEntidade(id);
+        SituacaoExecucao atual = entidade.getSituacao();
+        if (!atual.podeIrPara(novaSituacao)) {
+            log.warn("transicao de situacao rejeitada id={} de={} para={}", id, atual, novaSituacao);
+            throw new TransicaoInvalidaException(atual, novaSituacao);
+        }
+        entidade.setSituacao(novaSituacao);
+        ExecucaoFiscal salvo = repository.save(entidade);
+        log.info("situacao alterada id={} de={} para={}", id, atual, novaSituacao);
         return ExecucaoFiscalMapper.toResponse(salvo);
     }
 
