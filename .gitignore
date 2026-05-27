@@ -14,3 +14,7 @@ node_modules/
 .idea/
 *.iml
 .vscode/
+
+# notas locais (apenas README.md entra no versionamento)
+*.md
+!README.md
