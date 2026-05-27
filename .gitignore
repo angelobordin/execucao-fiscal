@@ -17,4 +17,4 @@ node_modules/
 
 # notas locais (apenas README.md entra no versionamento)
 *.md
-!README.md
+!/README.md
